@@ -1,0 +1,269 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================
+// AUTH (Auth.js v5 required tables)
+// ============================================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts         Account[]
+  sessions         Session[]
+  workspaceMembers WorkspaceMember[]
+  generationLogs   GenerationLog[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ============================================
+// MULTI-TENANCY
+// ============================================
+
+enum WorkspaceRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  stripeCustomerId     String? @unique
+  stripeSubscriptionId String? @unique
+  planId               String  @default("free")
+  planStatus           String  @default("active")
+
+  members          WorkspaceMember[]
+  documents        Document[]
+  templates        ContentTemplate[]
+  brandVoice       BrandVoice?
+  generationLogs   GenerationLog[]
+  subscription     Subscription?
+  usageMeters      UsageMeter[]
+  knowledgeSources KnowledgeSource[]
+  agentMemories    AgentMemory[]
+  experiments      Experiment[]
+}
+
+model WorkspaceMember {
+  id          String        @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole @default(MEMBER)
+  createdAt   DateTime      @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+}
+
+// ============================================
+// CONTENT
+// ============================================
+
+model Document {
+  id          String   @id @default(cuid())
+  workspaceId String
+  title       String   @default("Untitled")
+  content     String?
+  contentType String   @default("blog_post")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Phase 3: RAG embedding — added now to avoid future migration
+  embedding      Unsupported("vector(1536)")?
+  embeddingModel String?
+
+  workspace      Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  generationLogs GenerationLog[]
+  chunks         DocumentChunk[]
+}
+
+model ContentTemplate {
+  id                 String   @id @default(cuid())
+  workspaceId        String?
+  name               String
+  contentType        String
+  systemPrompt       String
+  userPromptTemplate String
+  variables          Json     @default("[]")
+  isBuiltIn          Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model BrandVoice {
+  id                 String   @id @default(cuid())
+  workspaceId        String   @unique
+  companyName        String?
+  tone               String   @default("professional")
+  industry           String?
+  targetAudience     String?
+  examples           String[]
+  customInstructions String?
+  updatedAt          DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+// ============================================
+// AI + BILLING
+// ============================================
+
+model GenerationLog {
+  id           String   @id @default(cuid())
+  workspaceId  String
+  userId       String
+  documentId   String?
+  model        String
+  inputTokens  Int
+  outputTokens Int
+  latencyMs    Int
+  cost         Float
+  contentType  String?
+  evalScore    Float? // Phase 3: LLM-as-judge score
+  userRating   Int? // Phase 5: training signal (1-5)
+  createdAt    DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id])
+  document  Document? @relation(fields: [documentId], references: [id])
+}
+
+model Subscription {
+  id                   String   @id @default(cuid())
+  workspaceId          String   @unique
+  stripeSubscriptionId String   @unique
+  stripePriceId        String
+  status               String
+  currentPeriodStart   DateTime
+  currentPeriodEnd     DateTime
+  cancelAtPeriodEnd    Boolean  @default(false)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model UsageMeter {
+  id          String   @id @default(cuid())
+  workspaceId String
+  periodStart DateTime
+  periodEnd   DateTime
+  tokensUsed  Int      @default(0)
+  tokenLimit  Int
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, periodStart])
+}
+
+// ============================================
+// PHASE 3+ — RAG, agents, experiments
+// ============================================
+
+model KnowledgeSource {
+  id          String   @id @default(cuid())
+  workspaceId String
+  name        String
+  type        String // pdf, docx, url, text
+  url         String?
+  status      String   @default("pending") // pending, processing, ready, failed
+  createdAt   DateTime @default(now())
+
+  workspace Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  chunks    DocumentChunk[]
+}
+
+model DocumentChunk {
+  id                String                       @id @default(cuid())
+  documentId        String?
+  knowledgeSourceId String?
+  content           String
+  chunkIndex        Int
+  embedding         Unsupported("vector(1536)")?
+  embeddingModel    String?
+  createdAt         DateTime                     @default(now())
+
+  document        Document?        @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  knowledgeSource KnowledgeSource? @relation(fields: [knowledgeSourceId], references: [id], onDelete: Cascade)
+}
+
+model AgentMemory {
+  id          String                       @id @default(cuid())
+  workspaceId String
+  type        String // preference, feedback, rejected_topic
+  content     String
+  embedding   Unsupported("vector(1536)")?
+  createdAt   DateTime                     @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Experiment {
+  id            String   @id @default(cuid())
+  workspaceId   String
+  name          String
+  variantA      String
+  variantB      String
+  status        String   @default("running")
+  winnerVariant String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}

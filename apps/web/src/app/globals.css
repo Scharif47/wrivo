@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --font-serif: var(--serif);
+
+  --animate-blink: wrivoBlink 1.1s steps(1) infinite;
+  --animate-fadein: wrivoIn 0.28s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  --animate-pulse-dot: wrivoPulse 1.2s ease-in-out infinite;
+}
+
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
+
+:root {
+  --bg: #0a0a0b;
+  --surface-1: #111113;
+  --surface-2: #17171a;
+  --surface-3: #1d1d21;
+  --border: #1f1f24;
+  --border-strong: #2a2a31;
+  --border-focus: rgba(245, 165, 36, 0.4);
+
+  --fg: #f4f4f5;
+  --fg-2: #a1a1aa;
+  --fg-3: #71717a;
+  --fg-4: #52525b;
+
+  --accent: #f5a524;
+  --accent-hover: #ffb840;
+  --accent-dim: rgba(245, 165, 36, 0.12);
+  --accent-dim-2: rgba(245, 165, 36, 0.22);
+
+  --success: #4ade80;
+  --danger: #f87171;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+  --sans: var(--font-geist, "Inter"), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: var(--font-geist-mono, "JetBrains Mono"), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: var(--font-instrument-serif, "Georgia"), serif;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+    line-height: 1.5;
+  }
+
+  input,
+  textarea,
+  button,
+  select {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-3);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ─── Component utilities ────────────────────────────────────────────────── */
+
+@layer components {
+  .w-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background 0.14s ease-out,
+      border-color 0.14s ease-out,
+      transform 0.08s ease-out;
+  }
+  .w-btn:hover {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+  }
+  .w-btn:active {
+    transform: translateY(0.5px);
+  }
+
+  .w-btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a1102;
+    font-weight: 600;
+  }
+  .w-btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .w-btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--fg-2);
+  }
+  .w-btn-ghost:hover {
+    background: var(--surface-2);
+    color: var(--fg);
+    border-color: var(--border);
+  }
+
+  .w-iconbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--fg-2);
+    cursor: pointer;
+    transition:
+      background 0.14s ease-out,
+      color 0.14s ease-out,
+      border-color 0.14s ease-out;
+  }
+  .w-iconbtn:hover {
+    background: var(--surface-2);
+    color: var(--fg);
+    border-color: var(--border);
+  }
+
+  .w-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 18px;
+    min-width: 18px;
+    padding: 0 4px;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-1);
+    color: var(--fg-3);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────────────── */
+
+@utility w-cursor {
+  display: inline-block;
+  width: 2px;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  margin-left: 1px;
+  animation: wrivoBlink 1.1s steps(1) infinite;
+}
+
+@utility w-in {
+  animation: wrivoIn 0.28s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@utility w-stripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.02) 0 8px,
+    transparent 8px 16px
+  );
+  background-color: var(--surface-2);
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+
+@keyframes wrivoBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wrivoIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wrivoPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .w-cursor {
+    animation: none;
+    opacity: 1;
+  }
+  .w-in {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
