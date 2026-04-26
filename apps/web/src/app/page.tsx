@@ -3,14 +3,14 @@ import { ArrowRight, Globe, Sparkles, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { PricingToggle } from "@/components/features/landing/pricing-toggle";
 
-const NAV_LINKS = ["Produkt", "Preise", "Vorlagen", "Kunden", "Dokumentation"];
+const NAV_LINKS = ["Produkt", "Vorlagen", "Kunden", "Dokumentation"];
 const FOOTER_LINKS = ["Impressum", "Datenschutz", "AGB", "Kontakt", "Status"];
 const SOCIAL_PROOF = ["MÖLLER & REUSS", "ALPENBAU", "SCHWARZKIEFER", "HANS & GRETE", "NORDLICHT GMBH", "BÜROLAND"];
 
 const FEATURE_CARDS = [
   {
     num: "01",
-    title: "Brand Voice in Minuten",
+    title: "Markenstimme in Minuten",
     body: "Fünf Beispielsätze reichen. Wrivo erkennt Rhythmus, Wortwahl, Duzen/Siezen — und wendet das auf jede Ausgabe an.",
     demo: (
       <div className="font-mono text-[11px] text-fg-3 leading-[1.6]">
@@ -112,6 +112,12 @@ export default function LandingPage(): JSX.Element {
               {link}
             </button>
           ))}
+          <Link
+            href="/pricing"
+            className="text-[13px] text-fg-2 no-underline hover:text-fg transition-colors duration-150"
+          >
+            Preise
+          </Link>
         </div>
         <div className="flex-1" />
         <div className="flex items-center gap-1.5 text-[12px] text-fg-3">
@@ -120,7 +126,7 @@ export default function LandingPage(): JSX.Element {
         <a href="/sign-in" className="text-[13px] text-fg-2 no-underline hover:text-fg transition-colors">
           Anmelden
         </a>
-        <Link href="/documents" className="w-btn w-btn-primary" style={{ height: 30, fontSize: 12.5 }}>
+        <Link href="/pricing" className="w-btn w-btn-primary" style={{ height: 30, fontSize: 12.5 }}>
           Kostenlos starten
         </Link>
       </nav>
@@ -136,7 +142,7 @@ export default function LandingPage(): JSX.Element {
           >
             NEU
           </span>
-          Brand Voice 2.0 · aus 5 Sätzen lernen
+          Markenstimme 2.0 · aus 5 Sätzen lernen
           <ArrowRight size={14} className="text-fg-3" />
         </div>
 
@@ -164,13 +170,13 @@ export default function LandingPage(): JSX.Element {
         </p>
 
         <div className="flex justify-center gap-2.5 mt-8">
-          <Link href="/documents" className="w-btn w-btn-primary" style={{ height: 40, padding: "0 18px", fontSize: 14 }}>
+          <Link href="/pricing" className="w-btn w-btn-primary" style={{ height: 40, padding: "0 18px", fontSize: 14 }}>
             14 Tage kostenlos testen
             <ArrowRight size={14} />
           </Link>
-          <button className="w-btn" style={{ height: 40, padding: "0 18px", fontSize: 14 }}>
+          <Link href="/live-demo" className="w-btn" style={{ height: 40, padding: "0 18px", fontSize: 14 }}>
             Live-Demo ansehen
-          </button>
+          </Link>
         </div>
 
         <div className="font-mono text-[11.5px] text-fg-4 mt-3.5">
@@ -199,7 +205,7 @@ export default function LandingPage(): JSX.Element {
           <div className="grid" style={{ gridTemplateColumns: "60% 40%", minHeight: 420 }}>
             <div className="p-9 border-r border-border text-left">
               <div className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.4px] mb-2.5">
-                BLOG POST · MÖLLER & REUSS
+                BLOGBEITRAG · MÖLLER & REUSS
               </div>
               <div
                 className="font-serif text-fg mb-4"
@@ -215,13 +221,13 @@ export default function LandingPage(): JSX.Element {
             <div className="p-6 bg-surface-1">
               <div className="flex items-center gap-2 mb-4.5">
                 <Sparkles size={14} className="text-accent" />
-                <span className="text-[12.5px] font-medium">Generate</span>
+                <span className="text-[12.5px] font-medium">Generieren</span>
               </div>
               {[
-                "Content type · Blog post",
-                "Tone · Reflective",
-                "Length · Medium · ~560 w",
-                "Voice · Möller & Reuss",
+                "Inhaltstyp · Blogbeitrag",
+                "Ton · Reflektiv",
+                "Länge · Mittel · ~560 W.",
+                "Stimme · Möller & Reuss",
               ].map((row) => (
                 <div
                   key={row}
@@ -232,7 +238,7 @@ export default function LandingPage(): JSX.Element {
                 </div>
               ))}
               <button className="w-btn w-btn-primary w-full mt-2">
-                <Sparkles size={13} />{" "}Generate
+                <Sparkles size={13} />{" "}Generieren
               </button>
             </div>
           </div>
@@ -300,12 +306,12 @@ export default function LandingPage(): JSX.Element {
           </span>
         </h2>
         <div className="flex justify-center gap-2.5">
-          <button className="w-btn w-btn-primary" style={{ height: 40, padding: "0 18px", fontSize: 14 }}>
-            Kostenlos starten{" "}<ArrowRight size={14} />
-          </button>
-          <button className="w-btn" style={{ height: 40, padding: "0 18px", fontSize: 14 }}>
-            Mit einem Menschen sprechen
-          </button>
+          <Link href="/pricing" className="w-btn w-btn-primary" style={{ height: 40, padding: "0 18px", fontSize: 14 }}>
+            Kostenlos starten <ArrowRight size={14} />
+          </Link>
+          <Link href="/faq" className="w-btn" style={{ height: 40, padding: "0 18px", fontSize: 14 }}>
+            Häufige Fragen
+          </Link>
         </div>
       </section>
 

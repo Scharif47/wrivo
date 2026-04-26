@@ -5,7 +5,7 @@ import type { DocCardData } from "@/components/features/dashboard/doc-card";
 const SAMPLE_DOCS: DocCardData[] = [
   {
     title: "Herbstkampagne — Landing Copy",
-    type: "Landing",
+    type: "Landingpage",
     excerpt: "Handgefertigte Tische aus süddeutscher Eiche. Jedes Stück ein Unikat, gefertigt in Rosenheim…",
     updated: "vor 12 min",
     words: 428,
@@ -21,15 +21,16 @@ const SAMPLE_DOCS: DocCardData[] = [
   },
   {
     title: 'Produktankündigung — Serie „Ulm"',
-    type: "Blog post",
-    excerpt: "Nach zwei Jahren Entwicklungszeit stellen wir die Serie Ulm vor — eine Neuinterpretation des Bauhaus-Kanons…",
+    type: "Blogbeitrag",
+    excerpt:
+      "Nach zwei Jahren Entwicklungszeit stellen wir die Serie Ulm vor — eine Neuinterpretation des Bauhaus-Kanons…",
     updated: "vor 3 Std.",
     words: 1240,
     voice: "Möller & Reuss",
   },
   {
     title: "Newsletter — Frühjahr Kollektion",
-    type: "Email",
+    type: "E-Mail",
     excerpt: "Liebe Freunde des Handwerks, der Frühling bringt neue Stücke in unser Atelier. In dieser Ausgabe…",
     updated: "gestern",
     words: 312,
@@ -37,7 +38,7 @@ const SAMPLE_DOCS: DocCardData[] = [
   },
   {
     title: "Google Ads — Esstisch München",
-    type: "Ad copy",
+    type: "Anzeigentext",
     excerpt: "Maßgefertigte Esstische aus massivem Holz. In München innerhalb von 6 Wochen geliefert.",
     updated: "gestern",
     words: 64,
@@ -45,7 +46,7 @@ const SAMPLE_DOCS: DocCardData[] = [
   },
   {
     title: "Blog — Warum Eiche langsam altert",
-    type: "Blog post",
+    type: "Blogbeitrag",
     excerpt: "Eiche ist kein Material, das sich sofort erschließt. Ihre Patina entwickelt sich über Jahrzehnte…",
     updated: "vor 2 Tagen",
     words: 870,
@@ -80,11 +81,5 @@ function germanDate(): string {
 export default function DocumentsPage(): JSX.Element {
   const dateLabel = germanDate();
 
-  return (
-    <DocumentsClient
-      docs={SAMPLE_DOCS}
-      greeting="Guten Morgen, Lena."
-      dateLabel={dateLabel}
-    />
-  );
+  return <DocumentsClient docs={SAMPLE_DOCS} greeting="Guten Morgen, Lena." dateLabel={dateLabel} />;
 }

@@ -3,15 +3,8 @@
 import type { JSX } from "react";
 import { MoreHorizontal } from "lucide-react";
 import { ContentBadge } from "@/components/ui/content-badge";
-
-export type DocCardData = {
-  title: string;
-  type: string;
-  excerpt: string;
-  updated: string;
-  words: number;
-  voice: string;
-};
+import type { DocCardData } from "@/types/dashboard";
+export type { DocCardData } from "@/types/dashboard";
 
 export function DocCard({ title, type, excerpt, updated, words, voice }: Readonly<DocCardData>): JSX.Element {
   return (
@@ -19,14 +12,15 @@ export function DocCard({ title, type, excerpt, updated, words, voice }: Readonl
       <div className="flex items-center gap-2">
         <ContentBadge type={type} />
         <div className="flex-1" />
-        <button className="w-iconbtn opacity-0 group-hover/card:opacity-100 transition-opacity duration-150" style={{ width: 24, height: 24 }}>
+        <button
+          className="w-iconbtn opacity-0 group-hover/card:opacity-100 transition-opacity duration-150"
+          style={{ width: 24, height: 24 }}
+        >
           <MoreHorizontal size={14} />
         </button>
       </div>
 
-      <div className="text-[14px] font-medium tracking-[-0.1px] leading-[1.35] text-fg">
-        {title}
-      </div>
+      <div className="text-[14px] font-medium tracking-[-0.1px] leading-[1.35] text-fg">{title}</div>
 
       <div
         className="text-[12.5px] text-fg-3 leading-normal flex-1"

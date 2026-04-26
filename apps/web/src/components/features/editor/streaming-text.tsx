@@ -37,20 +37,48 @@ export function StreamingText({ finishedBody, streamedText, isStreaming, onStop 
         </button>
         <div className="w-px h-4 bg-border mx-1.5" />
         <button className="w-iconbtn" aria-label="Bold">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M4 3h4.5a2.5 2.5 0 010 5H4V3zM4 8h5a2.5 2.5 0 010 5H4V8z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round"/></svg>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+            <path
+              d="M4 3h4.5a2.5 2.5 0 010 5H4V3zM4 8h5a2.5 2.5 0 010 5H4V8z"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
         <button className="w-iconbtn" aria-label="Italic">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M10 3H6m4 10H4m3-10l-2 10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+            <path d="M10 3H6m4 10H4m3-10l-2 10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          </svg>
         </button>
         <div className="w-px h-4 bg-border mx-1.5" />
         <button className="w-iconbtn" aria-label="Bullet list">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none"><circle cx="3" cy="4" r="0.9" fill="currentColor"/><circle cx="3" cy="8" r="0.9" fill="currentColor"/><circle cx="3" cy="12" r="0.9" fill="currentColor"/><path d="M6 4h7M6 8h7M6 12h7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+            <circle cx="3" cy="4" r="0.9" fill="currentColor" />
+            <circle cx="3" cy="8" r="0.9" fill="currentColor" />
+            <circle cx="3" cy="12" r="0.9" fill="currentColor" />
+            <path d="M6 4h7M6 8h7M6 12h7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+          </svg>
         </button>
         <button className="w-iconbtn" aria-label="Ordered list">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M2 3h1v2.5M2 5.5h2M2 10h1.5a.5.5 0 010 1H2l1.5 1.5M6 4h7M6 8h7M6 12h7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+            <path
+              d="M2 3h1v2.5M2 5.5h2M2 10h1.5a.5.5 0 010 1H2l1.5 1.5M6 4h7M6 8h7M6 12h7"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
         <button className="w-iconbtn" aria-label="Quote">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M3 9c0-2 1.5-4 3.5-4M3 9v3h3V9H3zM9 9c0-2 1.5-4 3.5-4M9 9v3h3V9H9z" stroke="currentColor" strokeWidth="1.2"/></svg>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+            <path
+              d="M3 9c0-2 1.5-4 3.5-4M3 9v3h3V9H3zM9 9c0-2 1.5-4 3.5-4M9 9v3h3V9H9z"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+          </svg>
         </button>
         <div className="flex-1" />
         <div className="font-mono text-[11px] text-fg-3">
@@ -74,9 +102,7 @@ export function StreamingText({ finishedBody, streamedText, isStreaming, onStop 
             <p className="font-serif text-[19px] leading-[1.72] text-fg m-0 mb-5.5">
               {finishedBody}
               <span>{streamedText}</span>
-              {isStreaming && (
-                <span className="w-cursor" style={{ height: "1.1em", verticalAlign: "middle" }} />
-              )}
+              {isStreaming && <span className="w-cursor" style={{ height: "1.1em", verticalAlign: "middle" }} />}
             </p>
           </div>
 

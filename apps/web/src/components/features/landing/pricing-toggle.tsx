@@ -1,6 +1,7 @@
 "use client";
 
 import { type JSX, useState } from "react";
+import Link from "next/link";
 import { Check } from "lucide-react";
 
 type BillingCycle = "monthly" | "yearly";
@@ -11,7 +12,8 @@ const PLANS = [
     monthlyPrice: 0,
     sub: "Zum Ausprobieren.",
     cta: "Kostenlos starten",
-    features: ["5.000 Tokens / Monat", "1 Brand Voice", "Blog, Caption, Email", "DSGVO-konform"],
+    ctaHref: "/sign-up?plan=free",
+    features: ["5.000 Tokens / Monat", "1 Markenstimme", "Blog, Caption, Email", "DSGVO-konform"],
     highlight: false,
   },
   {
@@ -19,12 +21,8 @@ const PLANS = [
     monthlyPrice: 29,
     sub: "Für Einzelpersonen & Solo-Founder.",
     cta: "Starter wählen",
-    features: [
-      "50.000 Tokens / Monat",
-      "1 Brand Voice",
-      "Alle Content-Typen",
-      "E-Mail-Support",
-    ],
+    ctaHref: "/sign-up?plan=starter",
+    features: ["50.000 Tokens / Monat", "1 Markenstimme", "Alle Content-Typen", "E-Mail-Support"],
     highlight: false,
   },
   {
@@ -32,9 +30,10 @@ const PLANS = [
     monthlyPrice: 79,
     sub: "Für wachsende Teams.",
     cta: "14 Tage testen",
+    ctaHref: "/sign-up?plan=pro",
     features: [
       "150.000 Tokens / Monat",
-      "5 Brand Voices",
+      "5 Markenstimmen",
       "Vorlagen-Bibliothek",
       "Kanal-Umwandlung",
       "API-Zugriff (Beta)",
@@ -47,13 +46,14 @@ const PLANS = [
     monthlyPrice: 149,
     sub: "Für kleine Content-Teams.",
     cta: "Team wählen",
+    ctaHref: "/sign-up?plan=team",
     features: [
       "500.000 Tokens / Monat",
-      "Unbegrenzte Voices",
+      "Unbegrenzte Stimmen",
       "Team-Arbeitsplätze (5)",
       "Redaktionsabläufe",
       "SSO · SAML",
-      "Dedicated CSM",
+      "Persönlicher CSM",
     ],
     highlight: false,
   },
@@ -65,6 +65,7 @@ function PriceCard({
   sub,
   features,
   cta,
+  ctaHref,
   highlight,
 }: Readonly<{
   tier: string;
@@ -72,6 +73,7 @@ function PriceCard({
   sub: string;
   features: readonly string[];
   cta: string;
+  ctaHref: string;
   highlight: boolean;
 }>): JSX.Element {
   return (
@@ -99,9 +101,13 @@ function PriceCard({
         <span className="text-[36px] font-medium tracking-[-1px] leading-none text-fg">{price}</span>
         <span className="text-[13px] text-fg-3">/ Monat</span>
       </div>
-      <button className={highlight ? "w-btn w-btn-primary" : "w-btn"} style={{ height: 36, width: "100%", fontSize: 13 }}>
+      <Link
+        href={ctaHref}
+        className={`no-underline text-center ${highlight ? "w-btn w-btn-primary" : "w-btn"}`}
+        style={{ height: 36, width: "100%", fontSize: 13 }}
+      >
         {cta}
-      </button>
+      </Link>
       <div className="h-px bg-border" />
       <div className="flex flex-col gap-2">
         {features.map((f) => (
@@ -123,9 +129,7 @@ export function PricingToggle(): JSX.Element {
     <div>
       <div className="flex items-end mb-9">
         <div>
-          <div className="font-mono text-[11px] text-accent uppercase tracking-[0.5px] mb-2">
-            Preise
-          </div>
+          <div className="font-mono text-[11px] text-accent uppercase tracking-[0.5px] mb-2">Preise</div>
           <h2 className="text-[40px] font-medium tracking-[-1px] leading-[1.1] m-0">
             Preise, die ein kleines Unternehmen rechtfertigen kann.
           </h2>
@@ -135,9 +139,7 @@ export function PricingToggle(): JSX.Element {
           <button
             onClick={() => setBilling("monthly")}
             className={`h-7 px-3 rounded-[5px] border-none text-[12px] cursor-pointer font-medium transition-[background,color] duration-150 ${
-              billing === "monthly"
-                ? "bg-surface-3 text-fg"
-                : "bg-transparent text-fg-2"
+              billing === "monthly" ? "bg-surface-3 text-fg" : "bg-transparent text-fg-2"
             }`}
             style={{
               boxShadow: billing === "monthly" ? "inset 0 0 0 1px var(--border-strong)" : "none",
@@ -154,8 +156,7 @@ export function PricingToggle(): JSX.Element {
               boxShadow: billing === "yearly" ? "inset 0 0 0 1px var(--border-strong)" : "none",
             }}
           >
-            Jährlich{" "}
-            <span className="text-accent">−20%</span>
+            Jährlich <span className="text-accent">−20%</span>
           </button>
         </div>
       </div>
@@ -178,6 +179,7 @@ export function PricingToggle(): JSX.Element {
               sub={plan.sub}
               features={plan.features}
               cta={plan.cta}
+              ctaHref={plan.ctaHref}
               highlight={plan.highlight}
             />
           );
@@ -186,7 +188,8 @@ export function PricingToggle(): JSX.Element {
 
       <div className="mt-5 p-[14px_18px] rounded-[10px] border border-border bg-surface-1 flex items-center gap-3.5 text-[13px] text-fg-2">
         <Check size={14} className="text-accent shrink-0" />
-        Alle Pläne enthalten: Server in Frankfurt · DSGVO · keine Schulungsdaten · Rechnung auf Unternehmen · Kündigung jederzeit.
+        Alle Pläne enthalten: Server in Frankfurt · DSGVO · keine Schulungsdaten · Rechnung auf Unternehmen · Kündigung
+        jederzeit.
       </div>
     </div>
   );

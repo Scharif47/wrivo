@@ -3,19 +3,16 @@
 import type { JSX } from "react";
 import { Check } from "lucide-react";
 
-export type Tone = {
-  id: string;
-  label: string;
-  desc: string;
-};
+import type { Tone } from "@/types/brand-voice";
+export type { Tone } from "@/types/brand-voice";
 
 const TONES: Tone[] = [
   { id: "reflective", label: "Reflective", desc: "Slow, sensory, essay-like" },
-  { id: "confident",  label: "Confident",  desc: "Direct, assured, no hedging" },
-  { id: "warm",       label: "Warm",       desc: "Personal, relational, close" },
-  { id: "witty",      label: "Witty",      desc: "Dry humor, clever asides" },
-  { id: "formal",     label: "Formal",     desc: "Precise, Sie-form, trade-appropriate" },
-  { id: "punchy",     label: "Punchy",     desc: "Short sentences. Rhythmic." },
+  { id: "confident", label: "Confident", desc: "Direct, assured, no hedging" },
+  { id: "warm", label: "Warm", desc: "Personal, relational, close" },
+  { id: "witty", label: "Witty", desc: "Dry humor, clever asides" },
+  { id: "formal", label: "Formal", desc: "Precise, Sie-form, trade-appropriate" },
+  { id: "punchy", label: "Punchy", desc: "Short sentences. Rhythmic." },
 ];
 
 type Props = Readonly<{

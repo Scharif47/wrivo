@@ -45,9 +45,7 @@ function InputField({
 }>): JSX.Element {
   return (
     <div>
-      <div className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.4px] mb-1.5">
-        {label}
-      </div>
+      <div className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.4px] mb-1.5">{label}</div>
       <div className="flex items-center gap-2 h-8.5 px-3 rounded-lg border border-border bg-surface-1">
         <div className="flex-1 text-[13.5px] text-fg">{value}</div>
         {trailing}
@@ -67,9 +65,7 @@ function TextAreaField({
 }>): JSX.Element {
   return (
     <div className="mb-3">
-      <div className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.4px] mb-1.5">
-        {label}
-      </div>
+      <div className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.4px] mb-1.5">{label}</div>
       <div
         className="px-3 py-2.5 rounded-lg border border-border bg-surface-1 text-[13.5px] leading-[1.55] text-fg"
         style={{ minHeight: rows * 22 + 20 }}
@@ -114,11 +110,10 @@ export function BrandVoiceClient(): JSX.Element {
             <div className="font-mono text-[11px] text-fg-3 uppercase tracking-[0.4px] mb-1.5">
               Brand voice · 1 of 3
             </div>
-            <h1 className="text-[26px] font-semibold tracking-[-0.5px] m-0">
-              Teach Wrivo how you sound.
-            </h1>
+            <h1 className="text-[26px] font-semibold tracking-[-0.5px] m-0">Teach Wrivo how you sound.</h1>
             <p className="text-[14px] text-fg-2 mt-1.5 max-w-130">
-              Wrivo uses these settings as the base for every generation in this workspace. You can override them per document.
+              Wrivo uses these settings as the base for every generation in this workspace. You can override them per
+              document.
             </p>
 
             <FormSection title="Company" subtitle="Who are you and what do you make.">
@@ -164,9 +159,7 @@ export function BrandVoiceClient(): JSX.Element {
 
           <aside className="border-l border-border bg-surface-1 px-7 py-9 pb-14 sticky top-0 self-start h-screen overflow-auto">
             <div className="flex items-center gap-2 mb-3.5">
-              <div className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.5px]">
-                Live preview
-              </div>
+              <div className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.5px]">Live preview</div>
               <div className="flex-1" />
               <div className="flex items-center gap-1.25 text-[11px] text-fg-3">
                 <div className="w-1.25 h-1.25 rounded-full bg-success" />
@@ -196,18 +189,16 @@ export function BrandVoiceClient(): JSX.Element {
                 <span className="font-mono text-[11px] text-fg-3">[ product photo · Ulm table ]</span>
               </div>
               <div className="p-[14px_14px_16px] text-[13.5px] leading-[1.6] text-fg">
-                Serie Ulm. Sechs Wochen Arbeit, achtzig Jahre Wartezeit — so lange stand die Eiche,
-                aus der dieser Tisch entstanden ist. Wir bauen keine Möbel im Dutzend. Wir bauen
-                Einzelstücke für Menschen, die zwanzig Jahre nicht wieder kaufen müssen.
+                Serie Ulm. Sechs Wochen Arbeit, achtzig Jahre Wartezeit — so lange stand die Eiche, aus der dieser Tisch
+                entstanden ist. Wir bauen keine Möbel im Dutzend. Wir bauen Einzelstücke für Menschen, die zwanzig Jahre
+                nicht wieder kaufen müssen.
                 <div className="h-2" />
                 <span className="text-fg-3">#rosenheim #massivholz #handwerk #moellerundreuss</span>
               </div>
             </div>
 
             <div className="p-[12px_14px] rounded-[10px] border border-border bg-surface-2 mb-3.5">
-              <div className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.4px] mb-2">
-                What changed
-              </div>
+              <div className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.4px] mb-2">What changed</div>
               <div className="flex flex-col gap-1.5">
                 <DiffRow label="Rhythm" val="Shorter sentences after commas." />
                 <DiffRow label="Vocabulary" val={'„Einzelstücke" learned from sample 03.'} />

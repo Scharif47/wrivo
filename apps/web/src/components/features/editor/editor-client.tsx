@@ -2,7 +2,7 @@
 
 import { type JSX, useCallback } from "react";
 import { ChevronRight, Check, Share } from "lucide-react";
-import { useGenerationStream } from "@/hooks/use-generation-stream";
+import { useGenerationStream } from "@/hooks/generation-stream";
 import { StreamingText } from "./streaming-text";
 import { GenerationPanel } from "./generation-panel";
 

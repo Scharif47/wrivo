@@ -2,18 +2,15 @@
 
 import { type JSX, type ReactNode, useState } from "react";
 import { Sparkles, ChevronDown, MoreHorizontal, ArrowDown, Replace, FileText } from "lucide-react";
-import type { GenerationStream } from "@/hooks/use-generation-stream";
+import type { GenerationStream } from "@/types/generation";
 
-const TONES = ["Professional", "Casual", "Playful", "Bold"] as const;
+const TONES = ["Professionell", "Locker", "Verspielt", "Direkt"] as const;
 
 type InsertMode = "cursor" | "replace";
 
 type Props = Readonly<Pick<GenerationStream, "isStreaming" | "generate" | "stop">>;
 
-function FieldLabel({
-  label,
-  trailing,
-}: Readonly<{ label: string; trailing?: ReactNode }>): JSX.Element {
+function FieldLabel({ label, trailing }: Readonly<{ label: string; trailing?: ReactNode }>): JSX.Element {
   return (
     <div className="flex items-baseline mb-1.5">
       <span className="font-mono text-[10.5px] text-fg-3 uppercase tracking-[0.5px]">{label}</span>
@@ -25,18 +22,18 @@ function FieldLabel({
 
 export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Element {
   const [prompt, setPrompt] = useState(
-    "Write a reflective blog intro about our choice to use only old-growth oak at the workshop. Personal, slow, sensory. Reference the morning ritual and the smell."
+    "Schreibe eine reflektierende Blog-Einleitung über unsere Entscheidung, ausschließlich alte Eichenbestände im Atelier zu verwenden. Persönlich, langsam, sinnlich.",
   );
-  const contentType = "Blog post";
+  const contentType = "Blogbeitrag";
   const [toneIdx, setToneIdx] = useState(0);
   const [length, setLength] = useState(40);
   const [insertMode, setInsertMode] = useState<InsertMode>("cursor");
 
   let lengthLabel: string;
-  if (length <= 25) lengthLabel = "Short";
-  else if (length <= 55) lengthLabel = "Medium";
-  else if (length <= 80) lengthLabel = "Long";
-  else lengthLabel = "Very long";
+  if (length <= 25) lengthLabel = "Kurz";
+  else if (length <= 55) lengthLabel = "Mittel";
+  else if (length <= 80) lengthLabel = "Lang";
+  else lengthLabel = "Sehr lang";
   const estimatedWords = Math.round(length * 14);
 
   const handleGenerate = (): void => {
@@ -44,22 +41,34 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
       stop();
       return;
     }
-    generate({ prompt, contentType, tone: TONES[toneIdx], lengthWords: estimatedWords, brandVoiceId: "moeller-reuss", insertMode });
+    generate({
+      prompt,
+      contentType,
+      tone: TONES[toneIdx],
+      lengthWords: estimatedWords,
+      brandVoiceId: "moeller-reuss",
+      insertMode,
+    });
   };
 
   return (
     <aside className="w-95 shrink-0 flex flex-col bg-surface-1">
       <div className="h-11 px-4.5 flex items-center gap-2 border-b border-border">
         <Sparkles size={14} className="text-accent" />
-        <span className="text-[13px] font-medium">Generate</span>
+        <span className="text-[13px] font-medium">Generieren</span>
         <span className="font-mono text-[10.5px] text-fg-3 px-1.5 py-0.5 rounded bg-surface-2">Wrivo · v2</span>
         <div className="flex-1" />
-        <button className="w-iconbtn"><MoreHorizontal size={14} /></button>
+        <button className="w-iconbtn">
+          <MoreHorizontal size={14} />
+        </button>
       </div>
 
       <div className="flex-1 overflow-auto px-4.5 py-4.5 flex flex-col gap-4.5">
         <div>
-          <FieldLabel label="Prompt" trailing={<span className="text-[11px] text-fg-4">Describe what you want.</span>} />
+          <FieldLabel
+            label="Prompt"
+            trailing={<span className="text-[11px] text-fg-4">Was möchten Sie schreiben?</span>}
+          />
           <div className="rounded-[10px] border border-border bg-surface-2 p-3 min-h-24 text-[13.5px] leading-[1.55] text-fg relative">
             <textarea
               value={prompt}
@@ -69,7 +78,7 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
             />
           </div>
           <div className="flex gap-1.5 mt-2">
-            {["+ Continue", "+ Shorten", "+ Expand"].map((action) => (
+            {["+ Fortsetzen", "+ Kürzen", "+ Erweitern"].map((action) => (
               <button
                 key={action}
                 className="h-6 px-2 rounded-[5px] border border-border bg-transparent text-fg-2 text-[11.5px] cursor-pointer hover:bg-surface-2 hover:text-fg transition-colors duration-150"
@@ -81,7 +90,7 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
         </div>
 
         <div>
-          <FieldLabel label="Content type" />
+          <FieldLabel label="Inhaltstyp" />
           <button className="flex items-center gap-2 w-full h-8.5 px-2.5 rounded-lg border border-border bg-surface-2 cursor-pointer text-[13px] text-fg text-left hover:bg-surface-3 transition-colors duration-150">
             <FileText size={14} className="text-fg-3" />
             <span className="flex-1">{contentType}</span>
@@ -90,7 +99,7 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
         </div>
 
         <div>
-          <FieldLabel label="Tone" trailing={<span className="font-mono text-[10.5px] text-fg-3">4</span>} />
+          <FieldLabel label="Tonalität" trailing={<span className="font-mono text-[10.5px] text-fg-3">4</span>} />
           <div className="grid grid-cols-4 gap-1 p-0.5 rounded-lg bg-surface-2 border border-border">
             {TONES.map((tone, i) => (
               <button
@@ -109,10 +118,10 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
 
         <div>
           <FieldLabel
-            label="Length"
+            label="Länge"
             trailing={
               <span className="font-mono text-[11px] text-fg-2">
-                {lengthLabel} · ~{estimatedWords} words
+                {lengthLabel} · ~{estimatedWords} Wörter
               </span>
             }
           />
@@ -137,13 +146,16 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
               />
             </div>
             <div className="font-mono flex justify-between text-[10px] text-fg-4 mt-1.5">
-              <span>50w</span><span>250w</span><span>800w</span><span>1.4k</span>
+              <span>50w</span>
+              <span>250w</span>
+              <span>800w</span>
+              <span>1.4k</span>
             </div>
           </div>
         </div>
 
         <div>
-          <FieldLabel label="Brand voice" />
+          <FieldLabel label="Markenstimme" />
           <button className="flex items-center gap-2.5 w-full p-[10px_12px] rounded-[10px] border border-border bg-surface-2 cursor-pointer text-left hover:bg-surface-3 transition-colors duration-150">
             <div
               className="w-5.5 h-5.5 rounded-md grid place-items-center font-bold text-[10px] text-[#1A1102] shrink-0"
@@ -153,7 +165,7 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
             </div>
             <div className="flex-1 min-w-0">
               <div className="text-[12.5px] font-medium text-fg">Möller & Reuss</div>
-              <div className="text-[11px] text-fg-3">Reflective · craft-forward · de-DE</div>
+              <div className="text-[11px] text-fg-3">Reflektiv · handwerklich · de-DE</div>
             </div>
             <ChevronDown size={10} className="text-fg-3" />
           </button>
@@ -163,8 +175,8 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
           <div className="grid grid-cols-2 gap-1.5 p-0.5 rounded-lg bg-surface-2 border border-border mb-2.5">
             {(
               [
-                { mode: "cursor" as InsertMode, label: "Insert below cursor", Icon: ArrowDown },
-                { mode: "replace" as InsertMode, label: "Replace selection", Icon: Replace },
+                { mode: "cursor" as InsertMode, label: "Unterhalb einfügen", Icon: ArrowDown },
+                { mode: "replace" as InsertMode, label: "Auswahl ersetzen", Icon: Replace },
               ] as const
             ).map(({ mode, label, Icon }) => (
               <button
@@ -187,7 +199,7 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
             style={{ height: 40, fontSize: 13.5 }}
           >
             <Sparkles size={14} />
-            {isStreaming ? "Generating…" : "Generate"}
+            {isStreaming ? "Generiert…" : "Generieren"}
             <div className="flex-1" />
             <span
               className="w-kbd"
@@ -197,7 +209,7 @@ export function GenerationPanel({ isStreaming, generate, stop }: Props): JSX.Ele
             </span>
           </button>
           <div className="font-mono text-[10.5px] text-fg-4 text-center mt-2">
-            ~380 tokens · €0.003 · Möller & Reuss voice
+            ~380 Tokens · €0,003 · Möller & Reuss Stimme
           </div>
         </div>
       </div>

@@ -1,22 +1,36 @@
 "use client";
 
 import { useState, useRef } from "react";
+import type { GenerateParams, GenerationStream } from "@/types/generation";
+export type { GenerateParams, GenerationStream } from "@/types/generation";
 
-export type GenerateParams = {
-  prompt: string;
-  contentType: string;
-  tone: string;
-  lengthWords: number;
-  brandVoiceId: string;
-  insertMode: "cursor" | "replace";
-};
+function parseSSEToken(data: string): string | null {
+  try {
+    const parsed = JSON.parse(data) as { text?: string };
+    return parsed.text ?? null;
+  } catch {
+    return null;
+  }
+}
 
-export type GenerationStream = {
-  streamedText: string;
-  isStreaming: boolean;
-  generate: (params: GenerateParams) => Promise<void>;
-  stop: () => void;
-};
+async function readGenerationStream(body: ReadableStream<Uint8Array>, onToken: (text: string) => void): Promise<void> {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    const chunk = decoder.decode(value, { stream: true });
+    for (const line of chunk.split("\n")) {
+      if (!line.startsWith("data: ")) continue;
+      const data = line.slice(6).trim();
+      if (data === "[DONE]") return;
+      const token = parseSSEToken(data);
+      if (token) onToken(token);
+    }
+  }
+}
 
 export function useGenerationStream(): GenerationStream {
   const [streamedText, setStreamedText] = useState("");
@@ -43,29 +57,9 @@ export function useGenerationStream(): GenerationStream {
         throw new Error(`Generation failed: ${response.status}`);
       }
 
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        const chunk = decoder.decode(value, { stream: true });
-        for (const line of chunk.split("\n")) {
-          if (!line.startsWith("data: ")) continue;
-          const data = line.slice(6).trim();
-          if (data === "[DONE]") {
-            setIsStreaming(false);
-            return;
-          }
-          try {
-            const parsed = JSON.parse(data) as { text?: string };
-            if (parsed.text) setStreamedText((prev) => prev + parsed.text);
-          } catch {
-            // Malformed SSE chunk — skip
-          }
-        }
-      }
+      await readGenerationStream(response.body, (token) => {
+        setStreamedText((prev) => prev + token);
+      });
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
       console.error("Generation stream error:", error);
