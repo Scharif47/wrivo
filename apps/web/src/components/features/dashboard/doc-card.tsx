@@ -37,7 +37,7 @@ export function DocCard({ title, type, excerpt, updated, words, voice }: Readonl
       <div className="flex items-center gap-2.5 mt-auto">
         <span className="font-mono text-[10.5px] text-fg-4">{updated}</span>
         <span className="w-0.5 h-0.5 rounded-[1px] bg-fg-4" />
-        <span className="font-mono text-[10.5px] text-fg-4">{words} words</span>
+        <span className="font-mono text-[10.5px] text-fg-4">{words} Wörter</span>
         <div className="flex-1" />
         <div className="flex items-center gap-1.25">
           <div className="w-1.25 h-1.25 rounded-full bg-accent" />

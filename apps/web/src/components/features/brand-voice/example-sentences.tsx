@@ -38,7 +38,7 @@ export function ExampleSentences({ samples, onChange }: Props): JSX.Element {
               {isFilled ? (
                 <div className="flex-1 text-[13.5px] leading-[1.55] text-fg">{sample}</div>
               ) : (
-                <div className="flex-1 text-[13px] text-fg-4">Add another example…</div>
+                <div className="flex-1 text-[13px] text-fg-4">Weiteres Beispiel hinzufügen …</div>
               )}
               {isFilled && (
                 <button onClick={() => remove(i)} className="w-iconbtn shrink-0" aria-label="Remove example">
@@ -52,10 +52,10 @@ export function ExampleSentences({ samples, onChange }: Props): JSX.Element {
 
       <div className="flex items-center gap-2.5 mt-2.5">
         <button className="w-btn" style={{ height: 28, fontSize: 12 }}>
-          <Plus size={12} /> Import from URL
+          <Plus size={12} /> Von URL importieren
         </button>
         <span className="font-mono text-[11px] text-fg-3">
-          {filledCount} / {MAX_EXAMPLES} examples · voice confidence{" "}
+          {filledCount} / {MAX_EXAMPLES} Beispiele · Stimmsicherheit{" "}
           <span className="text-accent">{Math.round(confidence)}%</span>
         </span>
       </div>

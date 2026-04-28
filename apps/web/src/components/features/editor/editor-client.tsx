@@ -20,16 +20,16 @@ export function EditorClient(): JSX.Element {
     <main className="flex-1 flex flex-col min-w-0">
       <header className="h-13 shrink-0 flex items-center gap-3 px-5 border-b border-border">
         <div className="flex items-center gap-1.5 text-[12.5px] text-fg-3">
-          <span>Documents</span>
+          <span>Dokumente</span>
           <ChevronRight size={10} className="text-fg-4" />
           <span className="text-fg">Blog — Warum Eiche langsam altert</span>
           <div className="w-1.5 h-1.5 rounded-full bg-fg-4 mx-1" />
-          <span className="font-mono text-[11px]">Draft</span>
+          <span className="font-mono text-[11px]">Entwurf</span>
         </div>
         <div className="flex-1" />
         <div className="font-mono text-[11px] text-fg-3 flex items-center gap-1.5">
           <div className="w-1.25 h-1.25 rounded-full bg-success" />
-          Saved · 12:04
+          Gespeichert · 12:04
         </div>
         <div className="w-px h-4.5 bg-border mx-1" />
         <div className="flex gap-1">
@@ -45,7 +45,7 @@ export function EditorClient(): JSX.Element {
         </div>
         <button onClick={copyShareLink} className="w-btn flex items-center gap-1.5">
           <Share size={13} />
-          Share
+          Teilen
           <Check size={11} className="text-fg-3" />
         </button>
       </header>

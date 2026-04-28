@@ -82,14 +82,14 @@ export function StreamingText({ finishedBody, streamedText, isStreaming, onStop 
         </button>
         <div className="flex-1" />
         <div className="font-mono text-[11px] text-fg-3">
-          {wordCount} words · {readMinutes} min read
+          {wordCount} Wörter · {readMinutes} Min. Lesezeit
         </div>
       </div>
 
       <div className="flex-1 overflow-auto flex justify-center">
         <article className="w-full max-w-160 px-10 pt-14 pb-20">
           <div className="font-mono text-[11px] text-fg-3 uppercase tracking-[0.5px] mb-3.5">
-            Blog post · Möller & Reuss voice
+            Blogbeitrag · Markenstimme Möller & Reuss
           </div>
           <h1 className="font-serif text-[42px] font-normal tracking-[-0.8px] leading-[1.08] m-0 mb-4.5 text-fg">
             Warum Eiche langsam altert
@@ -116,12 +116,12 @@ export function StreamingText({ finishedBody, streamedText, isStreaming, onStop 
                 <PulsingDot delayMs={160} />
                 <PulsingDot delayMs={320} />
               </span>
-              Generating · {progressPct}%
+              Generiert · {progressPct}%
               <button
                 onClick={onStop}
                 className="bg-transparent border-none text-current cursor-pointer font-mono text-[11px] opacity-70 hover:opacity-100 transition-opacity"
               >
-                Stop
+                Stopp
               </button>
             </div>
           )}

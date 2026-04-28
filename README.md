@@ -28,8 +28,9 @@ AI-powered content writing SaaS for small and medium-sized businesses in the Ger
 | TypeScript (strict) | Type safety end-to-end |
 | Tailwind CSS v4 | Styling — CSS-based config, no config file needed |
 | Turbopack | Bundler (built into Next.js 16) |
-| Auth.js v5 | Authentication — Google & GitHub OAuth |
-| Prisma 5 | Type-safe ORM |
+| Auth.js v5 (next-auth beta) | Authentication — GitHub OAuth, JWT sessions, DB user/workspace provisioning |
+| @auth/prisma-adapter | Connects Auth.js to Prisma/PostgreSQL |
+| Prisma 7 | Type-safe ORM |
 | Tiptap v2 | Rich text editor |
 | Stripe | Subscriptions and usage-based billing |
 | Zod | Runtime validation |
@@ -92,9 +93,10 @@ cp .env.example .env
 ```
 
 Open `.env` and fill in:
-- `NEXTAUTH_SECRET` — generate with `openssl rand -base64 32`
+- `AUTH_SECRET` — generate with `openssl rand -base64 32`
+- `AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` — create an OAuth app at [github.com/settings/developers](https://github.com/settings/developers), set the callback URL to `http://localhost:3000/api/auth/callback/github`
 - `ANTHROPIC_API_KEY` — from [console.anthropic.com](https://console.anthropic.com)
-- OAuth credentials (optional for local dev — you can skip Google/GitHub and use email magic link)
+- `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRO_PRICE_ID` — from [dashboard.stripe.com](https://dashboard.stripe.com). For local webhook testing run `stripe listen --forward-to localhost:3000/api/webhooks/stripe`
 
 ### 2. Start the database
 
@@ -199,8 +201,8 @@ open http://localhost:8000/docs               # FastAPI auto-generated API docs
 
 | Phase | Scope | Status |
 |---|---|---|
-| **Phase 1** | Foundation — scaffold, auth, database, editor UI, first Claude call | In progress |
-| **Phase 2** | Billing — Stripe subscriptions, usage metering, content templates | Planned |
+| **Phase 1** | Foundation — scaffold, auth, database, editor UI, workspace dashboard, first Claude call | In progress |
+| **Phase 2** | Billing — Stripe subscriptions, usage metering, content templates | In progress |
 | **Phase 3** | RAG — document ingestion, vector search, LangSmith evals | Planned |
 | **Phase 4** | Agents + cloud — LangGraph agents, A/B experiments, AWS deployment | Planned |
 | **Phase 5** | Fine-tuning — QLoRA on Mistral/Llama, vLLM serving, replace Claude | Planned |

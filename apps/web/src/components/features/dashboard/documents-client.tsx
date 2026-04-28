@@ -44,7 +44,7 @@ export function DocumentsClient({ docs, greeting, dateLabel }: Props): JSX.Eleme
     <>
       <header className="h-13 shrink-0 flex items-center gap-3 px-6 border-b border-border">
         <div className="flex items-center gap-1.5 text-[12.5px] text-fg-3">
-          <span>Workspace</span>
+          <span>Arbeitsbereich</span>
           <ChevronRight size={10} className="text-fg-4" />
           <span className="text-fg">Dokumente</span>
         </div>
